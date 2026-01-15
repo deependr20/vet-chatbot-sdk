@@ -5,7 +5,6 @@
  */
 
 const SESSION_STORAGE_KEY = 'vet-chatbot-session-id';
-const CONFIG_TIMEOUT_MS = 2000; // Wait for config
 
 class SessionManager {
   constructor() {

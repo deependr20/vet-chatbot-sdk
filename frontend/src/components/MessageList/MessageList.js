@@ -9,7 +9,6 @@ import MessageBubble from '../MessageBubble/MessageBubble';
 import './MessageList.css';
 
 const MessageList = ({ messages, isLoading }) => {
-  const containerRef = useRef(null);
   const lastMessageRef = useRef(null);
 
   // Auto-scroll to bottom when new messages arrive
