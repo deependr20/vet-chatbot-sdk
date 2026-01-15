@@ -1,0 +1,102 @@
+<!-- 
+  VET CHATBOT SDK - Quick Embed Script
+  
+  Copy and paste this into your website's HTML (before closing </body> tag)
+  Replace "https://your-domain.com" with your actual deployment domain
+-->
+
+<!-- Option 1: Minimal (works immediately, no user info) -->
+<script src="https://your-domain.com/chatbot.js"></script>
+
+
+<!-- Option 2: With User Information (Recommended) -->
+<script src="https://your-domain.com/chatbot.js"></script>
+<script>
+  window.VetChatbotConfig = {
+    userId: "user_" + Date.now(),           // Unique user ID
+    userName: "John Doe",                   // Customer name (optional)
+    petName: "Buddy",                       // Pet name (optional)
+    source: "my-website"                    // Where embedded (for tracking)
+  };
+</script>
+
+
+<!-- Option 3: Dynamic (for single-page apps) -->
+<script>
+  // Configuration
+  const chatbotConfig = {
+    userId: localStorage.getItem('userId') || 'user_' + Date.now(),
+    userName: "Guest",
+    petName: "",
+    source: "spa-app"
+  };
+
+  // Load SDK
+  const script = document.createElement('script');
+  script.src = 'https://your-domain.com/chatbot.js';
+  script.async = true;
+  document.body.appendChild(script);
+
+  // Pass config
+  window.VetChatbotConfig = chatbotConfig;
+</script>
+
+
+<!-- Option 4: WordPress Integration -->
+<!-- Add this to wp-footer in functions.php or use a custom plugin -->
+<script src="https://your-domain.com/chatbot.js"></script>
+<script>
+  window.VetChatbotConfig = {
+    userId: "wp_<?php echo get_current_user_id(); ?>",
+    userName: "<?php echo wp_get_current_user()->display_name ?: 'Guest'; ?>",
+    source: "wordpress"
+  };
+</script>
+
+
+<!-- Option 5: Shopify Integration -->
+<!-- Add to theme.liquid footer section -->
+<script src="https://your-domain.com/chatbot.js"></script>
+<script>
+  window.VetChatbotConfig = {
+    userId: "{{ customer.id | default: 'guest' }}",
+    userName: "{{ customer.first_name | default: 'Guest' }}",
+    source: "shopify"
+  };
+</script>
+
+
+<!-- ===== IMPORTANT DEPLOYMENT NOTES ===== -->
+
+<!-- 
+  1. BEFORE DEPLOYMENT:
+     - Change "https://your-domain.com" to your actual domain
+     - Make sure backend and frontend are both deployed
+     - Update backend/.env with correct FRONTEND_URL
+     - Enable CORS for your domain
+
+  2. DEPLOYMENT CHECKLIST:
+     ☐ Frontend deployed (React app built and hosted)
+     ☐ Backend deployed (Node.js server running)
+     ☐ SDK script (chatbot.js) accessible at your domain
+     ☐ Backend API accessible from frontend domain
+     ☐ Database (MongoDB) configured and running
+     ☐ Gemini API key set in backend (or using mock mode)
+     ☐ CORS settings allow your frontend domain
+
+  3. TESTING:
+     - Open browser DevTools (F12)
+     - Check Console for errors
+     - Verify Network tab shows API calls succeeding
+     - Test sending a message
+
+  4. TROUBLESHOOTING:
+     - If widget doesn't appear: Check script URL is correct
+     - If messages don't send: Check backend is running
+     - If CORS error: Update FRONTEND_URL in backend/.env
+     - Check browser console for detailed error messages
+
+  5. SUPPORT:
+     See SDK_DEPLOYMENT.md for detailed instructions
+     or check backend logs for API errors
+-->

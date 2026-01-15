@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website with Vet Chatbot</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            margin-bottom: 0.5rem;
+            color: #666;
+        }
+
+        .chatbot-info {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border-radius: 4px;
+        }
+
+        footer {
+            background: #f8f9fa;
+            padding: 2rem;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #eee;
+            margin-top: 3rem;
+        }
+
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1rem;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Welcome to Our Pet Care Website</h1>
+        <p>Your trusted veterinary information source</p>
+    </header>
+
+    <main>
+        <div class="card">
+            <h2>About Us</h2>
+            <p>We provide comprehensive pet care information and services. Have a question about your pet's health? Our AI-powered vet chatbot is here to help 24/7.</p>
+        </div>
+
+        <div class="card">
+            <h2>Services We Offer</h2>
+            <p>✓ Pet health information</p>
+            <p>✓ Appointment booking</p>
+            <p>✓ Expert veterinary guidance</p>
+            <p>✓ 24/7 chatbot support</p>
+        </div>
+
+        <div class="card">
+            <h2>Why Choose Us?</h2>
+            <p>Our AI-powered chatbot uses the latest technology to provide instant answers to your pet-related questions. It's always available, fast, and reliable.</p>
+            
+            <div class="chatbot-info">
+                <strong>💬 The Vet Chatbot is Active!</strong>
+                <p style="margin-top: 0.5rem;">Look for the floating widget in the bottom-right corner. Click it to start chatting with our AI assistant.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>How to Integrate This Chatbot</h2>
+            <p>Want to add this chatbot to your website? It's simple! Just add these two lines before your closing &lt;/body&gt; tag:</p>
+            
+            <div class="code-block">
+&lt;script src="https://your-domain.com/chatbot.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  window.VetChatbotConfig = {
+    userId: "user_" + Date.now(),
+    userName: "Your Name",
+    petName: "Your Pet",
+    source: "your-website"
+  };
+&lt;/script&gt;
+            </div>
+
+            <p><strong>That's it!</strong> The chatbot will automatically appear on your website.</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Pet Care Services. All rights reserved.</p>
+        <p>Powered by Vet Chatbot SDK</p>
+    </footer>
+
+    <!-- ========================================
+         VET CHATBOT INTEGRATION
+         Add these two lines to embed the chatbot
+         ======================================== -->
+    
+    <script src="http://localhost:3000/chatbot.js"></script>
+    <!-- Change "http://localhost:3000" to your actual domain after deployment -->
+    
+    <script>
+        // Configure the chatbot (optional - it works without config too)
+        window.VetChatbotConfig = {
+            userId: "demo_user_" + Math.random().toString(36).substr(2, 9),
+            userName: "Demo User",
+            petName: "Demo Pet",
+            source: "demo-website"
+        };
+    </script>
+
+</body>
+</html>
