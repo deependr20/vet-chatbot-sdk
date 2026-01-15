@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:6.0
+    container_name: vet-chatbot-mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: vet-chatbot
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - vet-chatbot-network
+
+  # Uncomment to run backend in container
+  # backend:
+  #   build: ./backend
+  #   container_name: vet-chatbot-backend
+  #   ports:
+  #     - "5000:5000"
+  #   environment:
+  #     MONGODB_URI: mongodb://mongodb:27017/vet-chatbot
+  #     GEMINI_API_KEY: ${GEMINI_API_KEY}
+  #     NODE_ENV: production
+  #   depends_on:
+  #     - mongodb
+  #   networks:
+  #     - vet-chatbot-network
+
+volumes:
+  mongodb_data:
+
+networks:
+  vet-chatbot-network:
+    driver: bridge
