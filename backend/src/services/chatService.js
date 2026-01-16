@@ -14,7 +14,6 @@
 const conversationService = require('./conversationService');
 const geminiService = require('./geminiService');
 const appointmentService = require('./appointmentService');
-const { INTENT_PATTERNS } = require('../utils/constants');
 
 class ChatService {
   /**
@@ -125,11 +124,11 @@ class ChatService {
    * Detect user intent from message
    */
   _detectIntent(message) {
-    // Check booking patterns
-    for (const pattern of INTENT_PATTERNS.booking) {
-      if (pattern.test(message)) {
-        return 'booking';
-      }
+    // Check for booking keywords
+    const bookingKeywords = /book|appointment|schedule|visit|reserve/i;
+    
+    if (bookingKeywords.test(message)) {
+      return 'booking';
     }
 
     return 'general_question';
