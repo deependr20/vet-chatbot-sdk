@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "src/index.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "src/index.js"
+    }
+  ],
+  "env": {
+    "MONGODB_URI": "@mongodb_uri",
+    "GEMINI_API_KEY": "mock",
+    "PORT": "3000",
+    "NODE_ENV": "production",
+    "FRONTEND_URL": "https://your-vercel-frontend.vercel.app"
+  }
+}

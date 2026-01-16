@@ -73,4 +73,5 @@ class ChatAPI {
   }
 }
 
-export default new ChatAPI();
+const chatAPI = new ChatAPI();
+export default chatAPI;
