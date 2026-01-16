@@ -1,10 +1,7 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "build",
-  "env": [
-    {
-      "key": "REACT_APP_API_URL",
-      "value": "https://your-railway-backend.up.railway.app"
-    }
-  ]
+  "env": {
+    "REACT_APP_API_URL": "http://localhost:5000/api"
+  }
 }
